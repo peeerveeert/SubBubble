@@ -1,9 +1,9 @@
 function subscriptionCategory(subscription) {
   const rules = [
-    ['ИИ', /chatgpt|openai|claude|midjourney|perplexity|gemini/i],
+    ['ИИ', /chat[\s-]*gpt|чат[\s-]*(?:гпт|gpt)|openai|claude|midjourney|perplexity|gemini|cursor|grok/i],
     ['Видео', /netflix|youtube|кинопоиск|ivi|okko|wink|disney/i],
     ['Музыка', /spotify|apple music|яндекс музыка|deezer/i],
-    ['Развлечения', /яндекс плюс|yandex plus/i],
+    ['Развлечения', /яндекс\s*(?:плюс|движ)|yandex\s*plus/i],
     ['Облако', /icloud|dropbox|google one|onedrive/i],
     ['Связь', /telegram|t-mobile|yota|мобильная связь|мегафон|билайн|мтс/i],
     ['Инфраструктура', /сервер|сервак|server|хостинг|hosting|vps/i],
@@ -11,8 +11,19 @@ function subscriptionCategory(subscription) {
     ['Игры', /game pass|playstation|nintendo/i],
     ['Работа', /notion|figma|adobe|github|microsoft 365/i],
   ];
-  return subscription.category?.trim() ||
-    rules.find(([, pattern]) => pattern.test(subscription.name))?.[0] || 'Без категории';
+  return rules.find(([, pattern]) => pattern.test(subscription.name))?.[0] ||
+    subscription.category?.trim() || 'Без категории';
+}
+
+function sortedSubscriptions(subscriptions) {
+  const collator = new Intl.Collator('ru', {sensitivity:'base', numeric:true});
+  return subscriptions.map((subscription, index) => ({
+    subscription, index, category: subscriptionCategory(subscription)
+  })).sort((a, b) =>
+    Number(a.category === 'Без категории') - Number(b.category === 'Без категории') ||
+    collator.compare(a.category, b.category) ||
+    collator.compare(a.subscription.name, b.subscription.name)
+  );
 }
 
 function nextCharge(subscription, today = new Date()) {

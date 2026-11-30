@@ -1,6 +1,6 @@
 # SubBubble Project State
 
-The `codex/billing-list` branch adds local name-based categories and recurring charge countdowns in the list. Manual categories and original charge dates remain authoritative. Rollback reference: `backup/pre-billing-list-2026-12-01`. Next: review the list before merging.
+The subscription list sorts by category and name, with uncategorized entries last. Recognized service names take priority over saved categories in the list. Recurring charge countdowns use the original billing date as their anchor. Rollback reference: `backup/pre-billing-list-2026-12-01`.
 
 ## Current Status
 
