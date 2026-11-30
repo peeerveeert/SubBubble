@@ -1,5 +1,7 @@
 # SubBubble Project State
 
+The `codex/billing-list` branch adds local name-based categories and recurring charge countdowns in the list. Manual categories and original charge dates remain authoritative. Rollback reference: `backup/pre-billing-list-2026-12-01`. Next: review the list before merging.
+
 ## Current Status
 
 SubBubble is a mobile-first vanilla PWA for visualizing recurring expenses as physical bubbles. Current production priority is preserving the restored raw visual baseline while improving closed-test feedback loops and recovery-key ergonomics.
